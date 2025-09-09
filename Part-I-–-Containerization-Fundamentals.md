@@ -1,5 +1,47 @@
-# O que é Docker e por que usar?
-# Containers vs Máquinas Virtuais
-# Instalando o Docker no seu sistema
-# Conceitos-chave: Imagens, Containers, Volumes e Redes
+# What is Docker and why use it?
+
+Imagine you need to send a cake to a friend. Instead of just sending the recipe and hoping the ingredients, oven temperature, and baking skills are exactly the same as yours, you deliver the entire, finished cake in a sealed box.
+
+Docker is this "sealed box" for software.
+
+
+Technically, Docker is an open platform for developing, shipping, and running applications. It allows you to "package" an application with all its dependencies (libraries, frameworks, runtime code, configurations, etc.) into a standardized unit called a container.
+
+- Container: An executable instance of an image. It's lightweight, portable, and contains everything needed to run the software. Think of it as a running process, but isolated from the rest of the system.
+
+- Image: A read-only template, a "recipe," or "template" used to create containers. It defines what the container will hold.
+
+# Containers vs. Virtual Machines
+
+- Virtual Machine (VM): Includes a complete guest operating system (Guest OS) that runs on top of a host operating system (Host OS) using a hypervisor. It is heavy (consumes GBs of disk and RAM) and slow to start.
+
+- Docker Container: Shares the host operating system kernel. It only packages the application and its dependencies. It's lightweight (consumes 1 MB of storage), fast (starts in seconds), and much more efficient.
+
+
+# Installing Docker on your system
+
+# Key Concepts: Images, Containers, Volumes, and Networks
+
+## Images
+
+The Image is the starting point, the read-only and immutable model.
+
+What is it? A package that contains all the dependencies and information needed to create a container. Think of it as a mold, a cake recipe, or a template.
+
+### Features:
+
+- Immutable: Once created, it doesn't change. To make a change, you create a new layer on top of the existing one, creating a new image.
+
+- Layers: Images are built in layers. Each instruction in a Dockerfile creates a new layer. This makes downloading and storage very efficient, as layers can be reused across images.
+
+- Storage: They are stored in a Registry, the most famous being Docker Hub. It's like GitHub for images.
+
+## Containers
+
+## Volumes
+
+## Networks
+
 # Comandos básicos do Docker
+
+
