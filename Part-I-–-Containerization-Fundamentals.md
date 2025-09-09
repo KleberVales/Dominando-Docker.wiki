@@ -38,6 +38,18 @@ What is it? A package that contains all the dependencies and information needed 
 
 ## Containers
 
+The Container is the running instance of an image.
+
+What is it? An isolated, executable process that runs from an image. It is the actual unit of execution.
+
+### Features:
+
+- Ephemeral: By default, everything created or modified within a container (files, data) is lost when the container is removed.
+
+- Isolated: Has its own file system, its own network, and its own process space, isolated from the host system and other containers.
+
+- Lightweight: Shares the host kernel, making it much faster to start/stop than a VM.
+
 ## Volumes
 
 ## Networks
