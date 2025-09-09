@@ -52,7 +52,27 @@ What is it? An isolated, executable process that runs from an image. It is the a
 
 ## Volumes
 
+Volumes are the persistence mechanism for data generated and used by containers.
+
+What is it? A way to store data outside of the container's ephemeral file system. It's the correct way to persist data.
+
+Analogy: It's the external hard drive or flash drive that you connect to your computer. The computer (container) can be formatted or replaced, but the data on the external drive (volume) remains safe.
+
 ## Networks
+
+Networks enable communication between containers and between containers and the outside world.
+
+What is it? An isolated communication channel managed by Docker.
+
+Why use it? By default, containers are isolated. If you want a web application container (e.g., Nginx) to talk to an API container (e.g., Node.js), you need to connect them to the same network.
+
+### Common Network Types:
+
+- bridge (Default): The default network for containers. Containers on the same custom bridge network can communicate by name.
+
+- host: Removes network isolation between the container and the Docker host. The container uses the host network directly.
+
+- none: Disables all networking for the container.
 
 # Comandos básicos do Docker
 
