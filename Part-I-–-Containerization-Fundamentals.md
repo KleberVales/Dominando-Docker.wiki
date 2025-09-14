@@ -74,6 +74,28 @@ Why use it? By default, containers are isolated. If you want a web application c
 
 - none: Disables all networking for the container.
 
-# Comandos básicos do Docker
+# Basic Docker Commands
+
+🧰 Essential Docker Commands
+
+Comando | Função
+-- | --
+docker --version | Verifica a versão instalada do Docker
+docker pull <imagem> | Baixa uma imagem do Docker Hub
+docker images | Lista todas as imagens disponíveis localmente
+docker run <imagem> | Cria e executa um container a partir de uma imagem
+docker ps | Lista os containers em execução
+docker ps -a | Lista todos os containers (inclusive os parados)
+docker stop <container> | Para um container em execução
+docker start <container> | Inicia um container parado
+docker rm <container> | Remove um container
+docker rmi <imagem> | Remove uma imagem
+docker exec -it <container> <comando> | Executa um comando dentro de um container (ex: abrir terminal)
+docker logs <container> | Exibe os logs de um container
+docker build -t <nome> . | Cria uma imagem a partir de um Dockerfile
+docker-compose up | Inicia múltiplos containers definidos em um docker-compose.yml
+docker-compose down | Para e remove os containers do docker-compose
+
+
 
 
