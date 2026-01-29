@@ -163,64 +163,81 @@ docker pull usuario/meu-repo:1.0
 
 # Persistência de dados com Volumes
 
-Compreender volumes é crucial para trabalhar com dados persistentes no Docker. Como vimos, contêineres são efêmeros - tudo que é criado dentro deles some quando o contêiner é removido. Volumes resolvem exatamente esse problema.
+Containers são efêmeros por natureza: quando são removidos, todos os dados internos desaparecem. Para manter informações mesmo após reiniciar ou recriar containers, usamos Volumes.
 
-## Tipos de Armazenamento no Docker
+### O que são Volumes?
 
-Tipo | Descrição | Uso Principal
--- | -- | --
-Volumes | Gerenciados pelo Docker (/var/lib/docker/volumes/) | Persistência de dados (modo recomendado)
-Bind Mounts | Vinculam diretórios específicos do host | Desenvolvimento (compartilhar código)
-tmpfs mounts | Armazenamento apenas em memória RAM | Dados temporários/sensíveis
+- Volumes são mecanismos do Docker para armazenar dados fora do ciclo de vida do container.
 
-### 1. Volumes (Gerenciados pelo Docker)
+- Eles permitem que informações persistam mesmo que o container seja parado ou removido.
 
-Comandos Básicos de Gerenciamento
+- Podem ser compartilhados entre múltiplos containers.
 
+### Tipos de Volumes
+
+- Volumes nomeados: criados e gerenciados pelo Docker.
+
+- Bind mounts: vinculam um diretório do host diretamente ao container.
+
+- Tmpfs mounts: armazenam dados apenas em memória (não persistem após reinício).
+
+### Criando e usando Volumes
+
+**1. Criar um volume nomeado:**
 ```bash
-
-# Criar um volume nomeado
 docker volume create meu-volume
-
-# Listar todos os volumes
-docker volume ls
-
-# Inspecionar um volume (ver detalhes como localização no host)
-docker volume inspect meu-volume
-
-# Remover um volume (se não estiver em uso)
-docker volume rm meu-volume
-
-# Remover todos os volumes não utilizados
-docker volume prune
-
 ```
 
-Usando Volumes com Contêineres
-
+**2. Usar o volume em um container:**
 ```bash
+docker run -d \
+  -p 8080:80 \
+  --name web-com-volume \
+  -v meu-volume:/usr/share/nginx/html \
+  nginx
+```
+-v meu-volume:/usr/share/nginx/html → monta o volume no diretório do container.
 
-# Criar um contêiner com um volume (o Docker cria o volume automaticamente se não existir)
-docker run -d --name meu-db \
-  -v dados-mysql:/var/lib/mysql \
-  mysql:8.0
+Os arquivos salvos nesse diretório ficam armazenados no volume, mesmo que o container seja removido.
 
-# Especificar um volume existente explicitamente
-docker run -d --name meu-app \
-  -v meu-volume:/app/data \
-  minha-app:latest
+### Bind Mounts (diretório do host)
 
-# Usar modo read-only para segurança
-docker run -d --name app-segura \
-  -v dados-app:/app/data:ro \
-  minha-app:latest
-
+Se quiser usar uma pasta local do computador:
+```bash
+docker run -d \
+  -p 8080:80 \
+  --name web-com-bind \
+  -v $(pwd)/site:/usr/share/nginx/html \
+  nginx
 ```
 
-### 2. Bind Mounts
+$(pwd)/site → pasta local.
+
+/usr/share/nginx/html → pasta dentro do container.
+
+Assim, qualquer alteração feita na pasta local reflete imediatamente no container.
 
 
 
+### Gerenciando Volumes
+
+**Listar volumes:**
+```bash
+docker volume ls
+```
+
+
+**Inspecionar volume:**
+```bash
+docker volume inspect meu-volume
+```
+
+**Remover volume:**
+```bash
+docker volume rm meu-volume
+```
+
+---
 
 
 # Comunicação entre containers: Redes Docker
