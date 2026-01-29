@@ -205,6 +205,89 @@ Ambientes corporativos → uso de registries privados e tags versionadas (1.0.0,
 
 
 # Usando docker-compose com banco de dados (MySQL, PostgreSQL)
+
+O docker-compose facilita a orquestração de múltiplos containers, permitindo definir serviços (como aplicação e banco de dados) em um único arquivo YAML. Isso é especialmente útil para rodar aplicações que dependem de bancos como MySQL ou PostgreSQL.
+
+### O que é docker-compose?
+
+Ferramenta para definir e gerenciar ambientes multi-container.
+
+Usa um arquivo docker-compose.yml para descrever serviços, redes e volumes.
+
+Permite subir todo o ambiente com um único comando:
+```bash
+docker-compose up -d
+```
+
+### Exemplo com PostgreSQL
+
+```yaml
+version: '3.8'
+
+services:
+  app:
+    image: openjdk:17-jdk-slim
+    container_name: minha-app
+    working_dir: /app
+    volumes:
+      - ./target:/app
+    command: ["java", "-jar", "meu-app.jar"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    container_name: meu-postgres
+    environment:
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: senha
+      POSTGRES_DB: minha_base
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+```
+
+**O que acontece aqui:**
+
+O serviço postgres cria automaticamente o banco minha_base.
+
+Usuário e senha são configurados via variáveis de ambiente.
+
+Os dados ficam persistidos no volume postgres_data.
+
+### Comandos úteis
+
+**Subir os serviços:**
+```bash
+docker-compose up -d
+```
+
+**Parar os serviços:**
+```bash
+docker-compose down
+```
+
+**Ver logs de um serviço específico:**
+```bash
+docker-compose logs -f app
+```
+
+### Boas práticas
+
+- Usar volumes para persistência de dados.
+
+- Definir variáveis sensíveis em arquivos .env (não direto no YAML).
+
+- Versionar o docker-compose.yml junto ao código da aplicação.
+
+- Usar depends_on para garantir ordem de inicialização.
+
 # Variáveis de ambiente e perfis de configuração (application-dev.yml, application-prod.yml)
 # Testes e debug em containers Java
 # Integração com Testcontainers para testes automatizados
