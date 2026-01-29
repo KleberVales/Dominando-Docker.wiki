@@ -241,5 +241,48 @@ docker volume rm meu-volume
 
 
 # Comunicação entre containers: Redes Docker
+
+Para que containers possam se comunicar entre si, o Docker oferece um sistema de redes virtuais. Isso permite que aplicações distribuídas sejam organizadas de forma segura e eficiente.
+
+### O que são redes Docker?
+
+Redes Docker são ambientes virtuais que permitem que containers troquem informações.
+
+Cada rede funciona como um "switch" interno, isolando ou conectando containers conforme necessário.
+
+Containers em uma mesma rede podem se comunicar usando nomes de serviço em vez de IPs.
+
+### Tipos de redes Docker
+
+- Bridge (padrão)
+
+   - Criada automaticamente quando você inicia um container sem especificar rede.
+
+   - Útil para comunicação entre containers no mesmo host.
+
+- Host
+
+   - O container compartilha a rede do host.
+
+   - Remove o isolamento de rede, permitindo acesso direto às portas do host.
+
+- Overlay
+
+   - Usada em clusters (Docker Swarm).
+
+   - Permite comunicação entre containers em diferentes hosts.
+
+- Macvlan
+
+   - Dá ao container um endereço IP próprio na rede física.
+
+   - Útil quando containers precisam ser tratados como dispositivos reais na rede.
+
+### Criando e usando redes
+
+
+
+
+
 # Gerenciando containers em tempo real: logs, stats, exec
 # Registries e versionamento de imagens (Docker Hub, GitHub, AWS ECR)
