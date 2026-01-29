@@ -1,5 +1,145 @@
 # Dockerizando uma aplicação Spring Boot
+
+Dockerizar uma aplicação Spring Boot significa empacotá-la em um container para facilitar a execução, distribuição e escalabilidade. Isso elimina problemas de compatibilidade e garante que a aplicação rode de forma consistente em qualquer ambiente.
+
+
+### Pré-requisitos
+
+Ter o Docker instalado.
+
+Uma aplicação Spring Boot já construída (geralmente um .jar gerado pelo Maven ou Gradle).
+
+Familiaridade com o terminal.
+
+### Estrutura do projeto
+
+Após compilar sua aplicação, você terá algo como:
+```bash
+/meu-app
+ ├── target/
+ │    └── meu-app-0.0.1-SNAPSHOT.jar
+ ├── src/
+ └── Dockerfile
+```
+
+### Criando o Dockerfile
+
+O Dockerfile define como a imagem será construída.
+
+**Exemplo básico:**
+```bash
+# Usando imagem base do OpenJDK
+FROM openjdk:17-jdk-slim
+
+# Definindo diretório de trabalho
+WORKDIR /app
+
+# Copiando o JAR para dentro do container
+COPY target/meu-app-0.0.1-SNAPSHOT.jar app.jar
+
+# Expondo a porta padrão do Spring Boot
+EXPOSE 8080
+
+# Comando para rodar a aplicação
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+### Construindo a imagem
+
+No diretório do projeto, execute:
+```bash
+docker build -t meu-springboot-app:1.0 .
+```
+
+- -t → nome e versão da imagem.
+
+- . → indica que o Dockerfile está no diretório atual.
+
+### Executando o container
+
+```bash
+docker run -d -p 8080:8080 --name springboot-container meu-springboot-app:1.0
+```
+
+- -p 8080:8080 → mapeia a porta do container para o host.
+
+- --name → dá um nome ao container.
+
+Agora, acesse no navegador:
+```bash
+http://localhost:8080
+```
+
+### Otimizando a imagem (multi-stage build)
+
+Para reduzir o tamanho da imagem, podemos usar multi-stage builds:
+
+```bash
+# Etapa 1: build da aplicação
+FROM maven:3.9.6-eclipse-temurin-17 AS build
+WORKDIR /app
+COPY . .
+RUN mvn clean package -DskipTests
+
+# Etapa 2: imagem final
+FROM openjdk:17-jdk-slim
+WORKDIR /app
+COPY --from=build /app/target/meu-app-0.0.1-SNAPSHOT.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+### Publicando a imagem em um registry
+
+Depois de dockerizar, você pode enviar sua imagem para um registry (Docker Hub, GitHub ou AWS ECR):
+
+```bash
+docker tag meu-springboot-app:1.0 usuario/meu-springboot-app:1.0
+docker push usuario/meu-springboot-app:1.0
+```
+
 # Criando um Dockerfile eficiente para Java
+
+Um Dockerfile eficiente para aplicações Java deve equilibrar performance, tamanho da imagem e facilidade de manutenção. A ideia é evitar imagens pesadas, reduzir tempo de build e garantir que a aplicação rode de forma consistente em qualquer ambiente.
+
+### Boas práticas gerais
+
+- Usar imagens oficiais e leves (como openjdk:17-jdk-slim ou eclipse-temurin).
+
+- Multi-stage builds para separar o processo de compilação da execução.
+
+- Evitar copiar arquivos desnecessários (usar .dockerignore).
+
+- Definir variáveis de ambiente para configuração.
+
+- Expor apenas as portas necessárias.
+
+### Exemplo básico de Dockerfile para Java
+
+```Dockerfile
+# Imagem base leve
+FROM openjdk:17-jdk-slim
+
+# Diretório de trabalho
+WORKDIR /app
+
+# Copiar o JAR da aplicação
+COPY target/minha-app.jar app.jar
+
+# Expor porta padrão
+EXPOSE 8080
+
+# Comando de inicialização
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+Esse exemplo é simples, mas gera uma imagem maior porque o JAR já precisa estar pronto.
+
+### Dockerfile otimizado com multi-stage build
+
+
+
+
 # Usando docker-compose com banco de dados (MySQL, PostgreSQL)
 # Variáveis de ambiente e perfis de configuração (application-dev.yml, application-prod.yml)
 # Testes e debug em containers Java
