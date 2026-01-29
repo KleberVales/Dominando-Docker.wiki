@@ -289,5 +289,228 @@ docker-compose logs -f app
 - Usar depends_on para garantir ordem de inicialização.
 
 # Variáveis de ambiente e perfis de configuração (application-dev.yml, application-prod.yml)
+
+Em aplicações modernas, especialmente com Spring Boot, é fundamental separar configurações de acordo com o ambiente (desenvolvimento, testes, produção). Isso garante flexibilidade, segurança e facilidade de manutenção.
+
+### O que são variáveis de ambiente?
+
+São valores externos que podem ser usados pela aplicação sem precisar alterar o código.
+
+Permitem configurar credenciais, URLs de banco de dados, portas, entre outros.
+
+Evitam expor informações sensíveis em arquivos versionados.
+
+**Exemplo de uso no Docker:**
+
+```yaml
+environment:
+  SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/minha_base
+  SPRING_DATASOURCE_USERNAME: usuario
+  SPRING_DATASOURCE_PASSWORD: senha
+```
+
+### Perfis de configuração no Spring Boot
+
+O Spring Boot permite definir perfis (dev, test, prod) para carregar configurações específicas.
+
+- Arquivo padrão: application.yml ou application.properties.
+
+- Perfis: application-dev.yml, application-prod.yml.
+
+**Exemplo application.yml (arquivo base):**
+```yaml
+spring:
+  profiles:
+    active: dev
+```
+
+**Exemplo application-dev.yml:**
+```yaml
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/dev_db
+    username: dev_user
+    password: dev_pass
+  jpa:
+    hibernate:
+      ddl-auto: update
+```
+
+**Exemplo application-prod.yml:**
+```yaml
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/prod_db
+    username: prod_user
+    password: prod_pass
+  jpa:
+    hibernate:
+      ddl-auto: none
+```
+
+### Ativando perfis
+
+- Via variável de ambiente:
+```bash
+export SPRING_PROFILES_ACTIVE=prod
+```
+
+- Via linha de comando:
+```bash
+java -jar minha-app.jar --spring.profiles.active=prod
+```
+
+- Via docker-compose:
+```yaml
+environment:
+  SPRING_PROFILES_ACTIVE: prod
+```
+
+### Boas práticas
+
+- Nunca versionar credenciais sensíveis → use variáveis de ambiente ou serviços de segredos (Vault, AWS Secrets Manager).
+
+- Separar ambientes claramente → cada perfil deve ter seu próprio arquivo.
+
+- Automatizar seleção de perfil → pipelines de CI/CD podem definir o perfil correto.
+
+- Manter consistência → nomes de variáveis e perfis devem seguir padrão (dev, staging, prod).
+
+
+--- 
+
 # Testes e debug em containers Java
+
+Rodar aplicações Java dentro de containers é ótimo para padronizar ambientes, mas quando chega a hora de testar e depurar (debug), precisamos de estratégias específicas para não perder visibilidade do que acontece dentro do container.
+
+### Estratégias de Testes em Containers
+
+- Testes unitários e de integração:
+
+    - Devem ser executados antes de empacotar a aplicação no container (via Maven/Gradle).
+
+    - Exemplo:
+```bash
+mvn test
+```
+
+- Testes de integração com banco de dados:
+
+    - Use docker-compose para subir aplicação + banco e rodar testes contra esse ambiente.
+
+- Testcontainers:
+
+    - Biblioteca Java que cria containers temporários para testes automatizados.
+
+    - Exemplo: subir um PostgreSQL em container apenas durante os testes.
+
+### Debugging em Containers Java
+
+**1. Logs**
+
+Capturar logs da aplicação:
+```bash
+docker logs -f meu-container
+```
+
+Redirecionar logs para arquivos montados em volumes, facilitando análise.
+
+**2. Acesso ao container**
+
+Entrar no container para inspecionar arquivos ou processos:
+```bash
+docker exec -it meu-container bash
+```
+
+**3. Debug remoto (JDWP)**
+
+Para depurar código Java rodando dentro de um container, habilite o Java Debug Wire Protocol (JDWP):
+
+No Dockerfile:
+```Dockerfile
+ENTRYPOINT ["java", "-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005", "-jar", "app.jar"]
+```
+
+No docker-compose.yml:
+```yaml
+ports:
+  - "8080:8080"
+  - "5005:5005"
+```
+
+
+
+
 # Integração com Testcontainers para testes automatizados
+
+O Testcontainers é uma biblioteca Java que permite criar e gerenciar containers Docker diretamente nos testes automatizados. Ele é amplamente usado em projetos Spring Boot e Java para rodar testes de integração com bancos de dados, mensageria e outros serviços sem precisar configurar manualmente o ambiente.
+
+### O que é Testcontainers?
+
+Biblioteca que cria containers temporários durante a execução dos testes.
+
+Permite rodar serviços reais (MySQL, PostgreSQL, Kafka, Redis, etc.) sem depender de instalações locais.
+
+Containers são iniciados e destruídos automaticamente, garantindo isolamento e repetibilidade.
+
+### Dependência Maven/Gradle
+
+**Maven:**
+```xml
+<dependency>
+  <groupId>org.testcontainers</groupId>
+  <artifactId>testcontainers</artifactId>
+  <version>1.20.0</version>
+  <scope>test</scope>
+</dependency>
+
+<dependency>
+  <groupId>org.testcontainers</groupId>
+  <artifactId>postgresql</artifactId>
+  <version>1.20.0</version>
+  <scope>test</scope>
+</dependency>
+```
+
+**Gradle:**
+
+```gradle
+testImplementation 'org.testcontainers:testcontainers:1.20.0'
+testImplementation 'org.testcontainers:postgresql:1.20.0'
+```
+
+### Exemplo com PostgreSQL
+
+```java
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.testcontainers.containers.PostgreSQLContainer;
+
+@SpringBootTest
+class MeuTeste {
+
+    static PostgreSQLContainer<?> postgres = new PostgreSQLContainer<>("postgres:15")
+            .withDatabaseName("testdb")
+            .withUsername("usuario")
+            .withPassword("senha");
+
+    static {
+        postgres.start();
+        System.setProperty("spring.datasource.url", postgres.getJdbcUrl());
+        System.setProperty("spring.datasource.username", postgres.getUsername());
+        System.setProperty("spring.datasource.password", postgres.getPassword());
+    }
+
+    @Test
+    void contextoCarregado() {
+        // Aqui você pode rodar testes que usam o banco real em container
+    }
+}
+```
+
+
+
+
+
+
+
