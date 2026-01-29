@@ -110,6 +110,47 @@ docker build -t minha-imagem:1.0 .
 
 ### 2. Baixando imagens com docker pull
 
+Se você quiser usar uma imagem já existente no Docker Hub ou em outro registro:
+
+```bash
+
+docker pull nginx:latest
+
+```
+
+- nginx → nome da imagem.
+
+- latest → tag (se não especificar, o padrão é latest).
+
+Isso baixa a imagem para o seu ambiente local.
+
+### 3. Enviando imagens com docker push
+
+Depois de criar sua própria imagem, você pode publicá-la em um registro (como Docker Hub) para compartilhar com outros.
+
+**Passos:**
+
+a. Login no Docker Hub:
+```bash
+docker login
+```
+
+b. Marcar a imagem com seu repositório:
+```bash
+docker tag minha-imagem:1.0 usuario/meu-repo:1.0
+```
+
+c. Enviar a imagem:
+```bash
+docker push usuario/meu-repo:1.0
+```
+
+Agora sua imagem está disponível para qualquer pessoa que fizer:
+
+```bash
+docker pull usuario/meu-repo:1.0
+```
+
 
 
 
