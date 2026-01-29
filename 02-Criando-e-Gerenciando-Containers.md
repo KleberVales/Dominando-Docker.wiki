@@ -1,5 +1,78 @@
 # Criando seu primeiro container
 
+### 1. Pré-requisitos
+
+- Instalar o Docker: disponível para Windows, macOS e Linux.
+
+- Verificar instalação:
+
+```bash
+
+docker --version
+
+```
+
+### 2. Baixando uma imagem
+
+Um container é baseado em uma imagem. Vamos usar a imagem oficial do nginx como exemplo:
+
+```bash
+
+docker pull nginx
+
+```
+
+Isso baixa a imagem do servidor web Nginx do Docker Hub.
+
+### 3. Criando e executando o container
+
+- -d → executa em segundo plano (detached mode).
+
+- -p 8080:80 → mapeia a porta 80 do container para a porta 8080 do host.
+
+- --name → dá um nome ao container.
+
+- nginx → imagem usada.
+
+### 4. Testando o container
+
+Abra o navegador e acesse:
+
+```bash
+
+http://localhost:8080
+
+```
+
+Você verá a página inicial do Nginx, confirmando que o container está rodando.
+
+### 5. Gerenciando containers
+
+- Listar containers ativos:
+```bash
+docker ps
+```
+
+- Parar o container:
+```bash
+docker stop meu-primeiro-container
+```
+
+- Remover o container:
+```bash
+docker rm meu-primeiro-container
+```
+
+
+---
+
+
+
+
+
+
+
+
 # Trabalhando com imagens: docker build, docker pull, docker push
 
 # Persistência de dados com Volumes
