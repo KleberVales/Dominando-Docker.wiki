@@ -335,4 +335,175 @@ Clusters distribuídos: usar overlay networks para comunicação entre múltiplo
 
 
 # Gerenciando containers em tempo real: logs, stats, exec
+
+Uma vez que seus containers estão rodando, é essencial monitorar e interagir com eles em tempo real. O Docker oferece comandos poderosos para isso:
+
+### Visualizando logs (docker logs)
+
+Os logs mostram a saída padrão (stdout/stderr) do processo dentro do container.
+```bash
+docker logs meu-container
+```
+
+**Opções úteis:**
+
+- -f → segue os logs em tempo real (como tail -f).
+
+- --tail 100 → mostra apenas as últimas 100 linhas.
+
+Exemplo:
+```bash
+docker logs -f --tail 50 meu-container
+```
+
+Isso acompanha os últimos 50 registros continuamente.
+
+### Monitorando métricas (docker stats)
+
+O comando docker stats exibe estatísticas de uso de recursos em tempo real:
+```bash
+docker stats
+```
+
+**Informações exibidas:**
+
+- CPU %
+
+- Memória usada / limite
+
+- Uso de rede (I/O)
+
+- Leitura/escrita em disco
+
+- Número de processos ativos
+
+Exemplo filtrando apenas um container:
+```bash
+docker stats meu-container
+```
+
+### Executando comandos dentro do container (docker exec)
+
+Permite abrir uma sessão ou rodar comandos diretamente dentro de um container ativo.
+
+**Executar um comando simples:**
+```bash
+docker exec meu-container ls /app
+```
+
+**Abrir um shell interativo:**
+```bash
+docker exec -it meu-container bash
+```
+
+- -it → modo interativo com terminal.
+
+- bash → abre o shell dentro do container (se disponível).
+
+- Alternativa: sh em containers mais leves (como Alpine).
+
+### Casos de uso práticos
+
+- **Logs:** acompanhar erros e mensagens da aplicação.
+
+- **Stats:** monitorar consumo de recursos em produção.
+
+- **Exec:** depurar problemas ou inspecionar arquivos dentro do container.
+
+### Dicas avançadas
+
+Combine docker logs com ferramentas como grep para filtrar mensagens:
+```bash
+docker logs meu-container | grep "ERROR"
+```
+
+Use docker exec para instalar pacotes temporários em containers de teste.
+
+Automatize monitoramento com docker stats --no-stream para capturar apenas uma leitura instantânea.
+
+
 # Registries e versionamento de imagens (Docker Hub, GitHub, AWS ECR)
+
+Os registries são repositórios centralizados onde imagens Docker podem ser armazenadas, versionadas e compartilhadas. Eles permitem que equipes distribuam aplicações de forma padronizada e segura.
+
+### O que são registries?
+
+- Registries são serviços que armazenam imagens Docker.
+
+- Funcionam como um "hub" para publicar e baixar imagens.
+
+- Podem ser públicos (qualquer pessoa acessa) ou privados (restritos a uma organização).
+
+### Principais registries
+
+Registry | Características principais
+-- | --
+Docker Hub | Registry oficial do Docker. Oferece repositórios públicos e privados. É o mais usado para compartilhar imagens open-source.
+GitHub Container Registry (GHCR) | Integrado ao GitHub. Permite versionar imagens junto ao código-fonte e controlar acesso via GitHub Actions.
+AWS Elastic Container Registry (ECR) | Serviço da AWS para armazenar imagens de forma segura e integrada ao ecossistema AWS (ECS, EKS, Lambda). Suporta autenticação via IAM.
+
+### Versionamento de imagens
+
+- Cada imagem pode ter tags que funcionam como versões.
+
+- Exemplo:
+```bash
+docker build -t usuario/app:1.0 .
+docker build -t usuario/app:2.0 .
+```
+
+- A tag latest é atribuída por padrão, mas não é recomendada em produção (pode gerar inconsistências).
+
+- Boas práticas:
+
+   - Usar semântica de versão (1.0.0, 2.1.3).
+
+   - Criar tags específicas para ambientes (dev, staging, prod).
+
+### Fluxo de trabalho com registries
+
+**Docker Hub**
+```bash
+docker login
+docker tag minha-imagem:1.0 usuario/minha-imagem:1.0
+docker push usuario/minha-imagem:1.0
+```
+
+**GitHub Container Registry**
+```bash
+docker login ghcr.io -u usuario
+docker tag minha-imagem:1.0 ghcr.io/usuario/minha-imagem:1.0
+docker push ghcr.io/usuario/minha-imagem:1.0
+```
+
+### AWS ECR
+
+**1. Criar repositório no ECR:**
+```bash
+aws ecr create-repository --repository-name minha-imagem
+```
+
+**2. Autenticar no ECR:**
+```bash
+aws ecr get-login-password --region us-east-1 | \
+docker login --username AWS --password-stdin <ID>.dkr.ecr.us-east-1.amazonaws.com
+```
+
+**3. Enviar imagem:**
+```bash
+docker tag minha-imagem:1.0 <ID>.dkr.ecr.us-east-1.amazonaws.com/minha-imagem:1.0
+docker push <ID>.dkr.ecr.us-east-1.amazonaws.com/minha-imagem:1.0
+```
+
+
+
+ 
+
+
+
+
+
+
+
+
+
