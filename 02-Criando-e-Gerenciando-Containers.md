@@ -6,7 +6,7 @@
 
 - Verificar instalação:
 
-```bash
+```Bash
 
 docker --version
 
