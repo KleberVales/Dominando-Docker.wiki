@@ -137,6 +137,70 @@ Esse exemplo é simples, mas gera uma imagem maior porque o JAR já precisa esta
 
 ### Dockerfile otimizado com multi-stage build
 
+```Dockerfile
+# Etapa 1: Build da aplicação
+FROM maven:3.9.6-eclipse-temurin-17 AS build
+WORKDIR /app
+
+# Copiar código e dependências
+COPY pom.xml .
+COPY src ./src
+
+# Compilar e empacotar
+RUN mvn clean package -DskipTests
+
+# Etapa 2: Imagem final
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+
+# Copiar apenas o JAR gerado
+COPY --from=build /app/target/minha-app.jar app.jar
+
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+**Vantagens:**
+
+A imagem final contém apenas o JRE e o JAR da aplicação.
+
+O Maven e dependências de build não ficam na imagem final.
+
+Redução significativa do tamanho da imagem.
+
+### Usando .dockerignore
+
+Crie um arquivo .dockerignore para evitar copiar arquivos desnecessários:
+
+```bash
+target/
+.git
+README.md
+*.log
+```
+
+Isso mantém a imagem mais limpa e rápida de construir.
+
+### Ajustes de performance
+
+- Heap size configurável:
+```Dockerfile
+ENV JAVA_OPTS="-Xms512m -Xmx1024m"
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
+```
+
+- Camadas otimizadas: copie primeiro arquivos que mudam menos (como pom.xml) para aproveitar cache de build.
+
+- Imagens base Alpine: reduzem tamanho, mas podem exigir ajustes em bibliotecas nativas.
+
+### Casos de uso
+
+Aplicações web Spring Boot → multi-stage build com Maven.
+
+Microserviços leves → imagens base alpine para reduzir footprint.
+
+Ambientes corporativos → uso de registries privados e tags versionadas (1.0.0, prod, dev).
+
 
 
 
