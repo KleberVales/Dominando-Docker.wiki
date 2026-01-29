@@ -280,8 +280,58 @@ Containers em uma mesma rede podem se comunicar usando nomes de serviço em vez 
 
 ### Criando e usando redes
 
+**Criar uma rede bridge personalizada:**
+```bash
+docker network create minha-rede
+```
+
+**Executar containers na mesma rede:**
+```bash
+docker run -d --name app1 --network minha-rede nginx
+docker run -d --name app2 --network minha-rede alpine sleep 3600
+```
+
+Agora, o container app2 pode se comunicar com app1 usando o nome app1 como hostname.
 
 
+### Testando comunicação entre containers
+
+Dentro do app2:
+```bash
+docker exec -it app2 sh
+ping app1
+```
+
+Se a rede estiver configurada corretamente, o ping funcionará.
+
+### Gerenciamento de redes
+
+**Listar redes:**
+```bash
+docker network ls
+```
+
+**Inspecionar rede:**
+```bash
+docker network inspect minha-rede
+```
+
+**Remover rede:**
+```bash
+docker network rm minha-rede
+```
+
+### Casos de uso comuns
+
+Aplicações multicontainer: por exemplo, um container de aplicação web comunicando-se com um container de banco de dados.
+
+Ambientes isolados: separar redes para diferentes projetos.
+
+Clusters distribuídos: usar overlay networks para comunicação entre múltiplos hosts.
+
+
+
+---
 
 
 # Gerenciando containers em tempo real: logs, stats, exec
