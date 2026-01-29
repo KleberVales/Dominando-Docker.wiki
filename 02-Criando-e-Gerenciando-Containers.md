@@ -67,13 +67,58 @@ docker rm meu-primeiro-container
 ---
 
 
-
-
-
-
-
-
 # Trabalhando com imagens: docker build, docker pull, docker push
+
+As imagens Docker são a base dos containers. Elas contêm tudo o que é necessário para executar uma aplicação: código, dependências, bibliotecas e configurações. Vamos entender como criar, baixar e enviar imagens.
+
+### 1. Criando imagens com docker build
+
+O comando docker build é usado para construir uma imagem personalizada a partir de um arquivo Dockerfile.
+
+**Exemplo de Dockerfile simples:**
+
+```Dockerfile
+
+# Usando imagem base oficial do Python
+FROM python:3.10-slim
+
+# Definindo diretório de trabalho
+WORKDIR /app
+
+# Copiando arquivos da aplicação
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY . .
+
+# Comando padrão ao iniciar o container
+CMD ["python", "app.py"]
+
+```
+
+**Construindo a imagem:**
+
+```Bash
+
+docker build -t minha-imagem:1.0 .
+
+```
+
+- -t → define nome e tag da imagem.
+
+- . → indica que o Dockerfile está no diretório atual.
+
+### 2. Baixando imagens com docker pull
+
+
+
+
+
+
+
+
+
+---
 
 # Persistência de dados com Volumes
 
