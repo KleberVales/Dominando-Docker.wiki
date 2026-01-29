@@ -27,7 +27,7 @@ Após compilar sua aplicação, você terá algo como:
 O Dockerfile define como a imagem será construída.
 
 **Exemplo básico:**
-```bash
+```Dockerfile
 # Usando imagem base do OpenJDK
 FROM openjdk:17-jdk-slim
 
@@ -74,7 +74,7 @@ http://localhost:8080
 
 Para reduzir o tamanho da imagem, podemos usar multi-stage builds:
 
-```bash
+```Dockerfile
 # Etapa 1: build da aplicação
 FROM maven:3.9.6-eclipse-temurin-17 AS build
 WORKDIR /app
