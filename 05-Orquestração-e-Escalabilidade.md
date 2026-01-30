@@ -260,6 +260,24 @@ Escalar horizontalmente microsserviços críticos.
 
 
 # Monitoramento e logging de containers
+
+Gerenciar containers em produção exige monitoramento contínuo e coleta estruturada de logs. Esses dois pilares garantem visibilidade sobre o desempenho da aplicação, ajudam na detecção de falhas e permitem auditoria e análise de comportamento.
+
+### Por que monitorar e coletar logs?
+
+- **Detecção de problemas:** identificar falhas de aplicação ou infraestrutura.
+
+- **Performance:** acompanhar uso de CPU, memória, rede e disco.
+
+- **Segurança:** rastrear acessos e eventos suspeitos.
+
+- **Auditoria:** manter histórico de execução e mudanças.
+
+- **Escalabilidade:** ajustar recursos com base em métricas reais.
+
+### Monitoramento de containers
+
+
 # Preparando sua aplicação para produção em nuvem
 
 
