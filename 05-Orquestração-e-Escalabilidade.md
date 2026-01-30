@@ -277,8 +277,137 @@ Gerenciar containers em produção exige monitoramento contínuo e coleta estrut
 
 ### Monitoramento de containers
 
+Ferramentas e práticas para acompanhar métricas em tempo real:
+
+- **Docker stats:** comando nativo para ver consumo de recursos.
+```bash
+docker stats
+```
+- **cAdvisor:** coleta métricas de containers e integra com Prometheus.
+
+- **Prometheus + Grafana:** stack popular para métricas e dashboards.
+
+- **ELK/EFK Stack:** ElasticSearch + Logstash/Fluentd + Kibana para métricas e logs.
+
+- **Healthchecks:** configurados em docker-compose ou Kubernetes para verificar se o container está saudável.
+
+### Logging de containers
+
+Os logs são fundamentais para entender o comportamento da aplicação.
+
+- **Logs nativos do Docker:**
+```bash
+docker logs -f meu-container
+```
+
+- **Drivers de logging:** Docker suporta diferentes backends (json-file, syslog, fluentd, awslogs).
+
+- **Centralização de logs:**
+
+    - Fluentd ou Logstash para coletar e enviar logs.
+
+    - ElasticSearch para armazenar.
+
+   - Kibana para visualizar.
+
+- Estruturação de logs: usar formato JSON facilita análise automatizada.
+
+### Integração com orquestradores
+
+Kubernetes: logs e métricas são integrados via kubectl logs, Prometheus e Fluentd.
+
+Docker Swarm: serviços podem ser monitorados com stacks de observabilidade (Prometheus, ELK).
+
+Alertas: configurar alertas automáticos (via Alertmanager, Grafana) para eventos críticos.
+
+### Boas práticas
+
+Não armazenar logs dentro do container → sempre enviar para sistemas externos.
+
+Usar correlação de logs → incluir IDs de requisição para rastrear chamadas entre microsserviços.
+
+Configurar níveis de log → DEBUG, INFO, ERROR conforme ambiente.
+
+Automatizar coleta → pipelines devem integrar logs e métricas.
+
+Segurança → nunca logar dados sensíveis (senhas, tokens).
+
+### Fluxo típico de monitoramento e logging
+
+1. Aplicação gera logs estruturados (JSON).
+
+2. Docker envia logs via driver para Fluentd/Logstash.
+
+3. Logs são armazenados no ElasticSearch.
+
+4. Kibana exibe dashboards e permite buscas.
+
+5. Prometheus coleta métricas de containers.
+
+6. Grafana exibe métricas e dispara alertas.
+
 
 # Preparando sua aplicação para produção em nuvem
+
+Levar uma aplicação para produção em nuvem exige mais do que apenas rodar containers. É necessário pensar em escalabilidade, segurança, observabilidade e automação. A preparação correta garante que sua aplicação seja resiliente, performática e fácil de manter.
+
+### Ajustes de arquitetura
+
+- **Containerização:** empacotar a aplicação em Docker para garantir consistência entre ambientes.
+
+- **Orquestração:** usar Kubernetes, Docker Swarm ou serviços gerenciados (EKS, AKS, GKE).
+
+- **Microserviços:** dividir a aplicação em módulos independentes para facilitar escalabilidade.
+
+- **Load Balancer:** distribuir tráfego entre réplicas.
+
+### Configuração e variáveis de ambiente 
+
+Usar ConfigMaps e Secrets (Kubernetes) ou serviços equivalentes (AWS Secrets Manager, Azure Key Vault).
+
+Separar perfis (dev, staging, prod) para evitar configurações incorretas.
+
+Nunca versionar credenciais sensíveis em repositórios.
+
+### Observabilidade (monitoramento e logging)
+
+- **Logs centralizados:** enviar logs para ELK/EFK Stack (ElasticSearch + Fluentd/Logstash + Kibana).
+
+- **Métricas:** coletar com Prometheus e visualizar em Grafana.
+
+- **Tracing distribuído:** usar Spring Cloud Sleuth + Zipkin ou OpenTelemetry para rastrear chamadas entre microsserviços.
+
+- **Alertas:** configurar notificações automáticas (PagerDuty, Slack, e-mail).
+
+### Segurança
+
+Políticas de rede: limitar comunicação entre serviços.
+
+Autenticação e autorização: usar OAuth2, JWT ou serviços gerenciados de identidade.
+
+TLS/HTTPS: sempre criptografar tráfego.
+
+Imagens seguras: escanear imagens Docker com Trivy ou Clair.
+
+Menos privilégios: containers não devem rodar como root.
+
+### Escalabilidade e resiliência
+
+Horizontal Pod Autoscaler (HPA): aumentar réplicas automaticamente conforme carga.
+
+Liveness/Readiness probes: garantir que apenas containers saudáveis recebam tráfego.
+
+Circuit Breaker: usar Resilience4j para evitar cascata de falhas.
+
+Cache distribuído: Redis ou Memcached para aliviar carga em bancos de dados.
+
+### Automação com CI/CD
+
+Build automatizado: pipelines (GitHub Actions, GitLab CI, Jenkins) constroem e versionam imagens.
+
+Deploy automatizado: integração com Kubernetes (kubectl, Helm, ArgoCD).
+
+Rollback rápido: manter versões anteriores prontas para reverter em caso de falha.
 
 
 
