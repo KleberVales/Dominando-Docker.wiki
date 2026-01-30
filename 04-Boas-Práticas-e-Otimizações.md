@@ -78,6 +78,84 @@ Runtime customizado via jlink | ~40–60 MB
 
 
 # Multi-stage builds para produção
+
+Os multi-stage builds são uma técnica poderosa no Docker para criar imagens otimizadas, especialmente em ambientes de produção. Eles permitem separar o processo de build (compilação, testes, empacotamento) do processo de execução, resultando em imagens menores, mais seguras e rápidas.
+
+### O que são multi-stage builds?
+
+É a prática de usar múltiplas etapas dentro de um único Dockerfile.
+
+Cada etapa pode ter uma imagem base diferente (ex.: Maven para build, JRE para execução).
+
+Apenas os artefatos necessários são copiados para a imagem final.
+
+### Benefícios em produção
+
+Redução de tamanho: elimina ferramentas de build (Maven, Gradle, etc.) da imagem final.
+
+Segurança: menos pacotes → menor superfície de ataque.
+
+Performance: imagens menores são mais rápidas para distribuir e iniciar.
+
+Manutenção: facilita separar responsabilidades (build vs runtime).
+
+### Exemplo prático com Spring Boot (Maven)
+
+```Dockerfile
+# Etapa 1: Build da aplicação
+FROM maven:3.9.6-eclipse-temurin-17 AS build
+WORKDIR /app
+
+# Copiar arquivos de configuração primeiro para aproveitar cache
+COPY pom.xml .
+RUN mvn dependency:go-offline
+
+# Copiar código e compilar
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# Etapa 2: Imagem final para produção
+FROM eclipse-temurin:17-jre-alpine
+WORKDIR /app
+
+# Copiar apenas o JAR gerado
+COPY --from=build /app/target/minha-app.jar app.jar
+
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+### Fluxo de trabalho
+
+Build: usa Maven + JDK completo para compilar e empacotar.
+
+Runtime: usa apenas JRE leve (Alpine), contendo o JAR final.
+
+Deploy: a imagem final é pequena e pronta para produção.
+
+### Boas práticas
+
+Usar imagens slim ou alpine para reduzir tamanho.
+
+Copiar dependências primeiro (pom.xml) para aproveitar cache de build.
+
+Evitar incluir arquivos desnecessários → usar .dockerignore.
+
+Versionar imagens com tags (1.0.0, prod) para consistência.
+
+Testar a imagem final antes de enviar para o registry.
+
+### Comparação de tamanhos (aproximado)
+
+Estratégia | Tamanho médio
+-- | --
+Build + Runtime juntos | ~600 MB
+Multi-stage com JRE slim | ~200 MB
+Multi-stage com JRE alpine | ~80 MB
+
+
 # Segurança em containers
 # Versionamento e organização de imagens
 # Automatizando builds com CI/CD (GitHub Actions, GitLab CI)
+
+
