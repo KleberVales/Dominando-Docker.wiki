@@ -98,6 +98,7 @@ docker-compose down | Para e remove os containers do docker-compose
 
 - docker run -d -p 8081:8081 --name user-service user-service:latest
 - docker-compose up --build
+- docker rm -f auth-service
 
 
 
