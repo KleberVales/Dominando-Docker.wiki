@@ -96,6 +96,11 @@ docker build -t <nome> . | Cria uma imagem a partir de um Dockerfile
 docker-compose up | Inicia múltiplos containers definidos em um docker-compose.yml
 docker-compose down | Para e remove os containers do docker-compose
 
+- docker run -d -p 8081:8081 --name user-service user-service:latest
+- docker-compose up --build
+
+
+
 
 
 
