@@ -97,6 +97,7 @@ docker-compose up | Inicia múltiplos containers definidos em um docker-compose.
 docker-compose down | Para e remove os containers do docker-compose
 
 - docker run -d -p 8081:8081 --name user-service user-service:latest
+- docker run -d -p 8082:8082 --name auth-service-v2 auth-service:latest
 - docker-compose up --build
 - docker rm -f auth-service
 
