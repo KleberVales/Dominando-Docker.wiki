@@ -1,1 +1,39 @@
-Dockerfile
+1. Criar um Dockerfile
+
+2. Criar o estágio de Build
+
+```Dockerfile
+FROM gradle:jdk21 AS build
+WORKDIR /app
+COPY build.gradle settings.gradle ./
+COPY src ./src
+RUN gradle clean bootJar -x test
+```
+
+3. Criar o estágio de execução
+
+```Dockerfile
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/build/libs/*.jar app.jar
+```
+
+4. Expor a porta
+
+```Dockerfile
+EXPOSE 8081
+```
+
+5. Define variáveis do Spring Security via ambiente (opcional, mas recomendado)
+
+```Dockerfile
+ENV SPRING_SECURITY_USER_NAME=admin
+ENV SPRING_SECURITY_USER_PASSWORD=admin_pass
+```
+
+6. 
+```Dockerfile
+ENTRYPOINT ["java", "-jar", "app.jar", "--server.port=8081"]
+```
+
+
