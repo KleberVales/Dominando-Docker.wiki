@@ -74,6 +74,18 @@ ENTRYPOINT ["python3", "app.py"]
 
 # Multi Stage
 
+### Estágio de build
+
+### Estágio de execução
+
+### Test stage  
+
+### Lint/Analysis stage  
+
+### Dev stage  
+
+### Final/Production stage  
+
 1. Criar um Dockerfile
 
 2. Criar o estágio de Build
