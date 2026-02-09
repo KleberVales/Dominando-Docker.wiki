@@ -102,6 +102,80 @@ docker push usuario/meu-springboot-app:1.0
 
 Um Dockerfile eficiente para aplicações Java deve equilibrar performance, tamanho da imagem e facilidade de manutenção. A ideia é evitar imagens pesadas, reduzir tempo de build e garantir que a aplicação rode de forma consistente em qualquer ambiente.
 
+### Estrutura basica de um Dockerfile
+
+* **FROM**
+
+Define a imagem base. Exemplo:
+
+```Dockerfile
+FROM ubuntu:22.04
+```
+
+* **LABEL**
+
+Adiciona metadados à imagem, como autor ou versão.
+
+```Dockerfile
+LABEL maintainer="kleber@example.com"
+```
+
+* **RUN**
+  
+Executa comandos durante a construção da imagem.
+
+```Dockerfile
+RUN apt-get update && apt-get install -y python3
+```
+
+* **COPY / ADD**
+  
+Copia arquivos do host para dentro da imagem.
+
+```Dockerfile
+COPY app.py /usr/src/app/
+```
+
+* **WORKDIR**
+  
+Define o diretório de trabalho dentro da imagem.
+
+```Dockerfile
+WORKDIR /usr/src/app
+```
+
+* **ENV**
+ 
+Define variáveis de ambiente.
+
+```Dockerfile
+ENV PORT=5000
+```
+
+* **EXPOSE**
+  
+Indica a porta que o container vai usar.
+
+```Dockerfile
+EXPOSE 5000
+```
+
+* **CMD**
+  
+Define o comando padrão que será executado quando o container iniciar.
+
+```Dockerfile
+CMD ["python3", "app.py"]
+```
+
+* **ENTRYPOINT**
+
+Similar ao CMD, mas fixa o comando principal, permitindo argumentos adicionais.
+
+```Dockerfile
+ENTRYPOINT ["python3", "app.py"]
+```   
+
 ### Boas práticas gerais
 
 - Usar imagens oficiais e leves (como openjdk:17-jdk-slim ou eclipse-temurin).
