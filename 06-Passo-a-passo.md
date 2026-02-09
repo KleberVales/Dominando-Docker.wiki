@@ -7,6 +7,39 @@ Define a imagem base. Exemplo:
 ```Dockerfile
 FROM ubuntu:22.04
 ```
+
+* **LABEL**
+
+Adiciona metadados à imagem, como autor ou versão.
+
+```Dockerfile
+LABEL maintainer="kleber@example.com"
+```
+
+* **RUN**
+  
+Executa comandos durante a construção da imagem.
+
+```Dockerfile
+RUN apt-get update && apt-get install -y python3
+```
+
+* **COPY / ADD**
+  
+Copia arquivos do host para dentro da imagem.
+
+```Dockerfile
+COPY app.py /usr/src/app/
+```
+
+
+
+
+
+
+
+
+  
  
 Define a imagem base. Exemplo:
 
