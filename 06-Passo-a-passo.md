@@ -32,16 +32,47 @@ Copia arquivos do host para dentro da imagem.
 COPY app.py /usr/src/app/
 ```
 
-
-
-
-
-
-
-
+* **WORKDIR**
   
+Define o diretório de trabalho dentro da imagem.
+
+```Dockerfile
+WORKDIR /usr/src/app
+```
+
+* **ENV**
  
-Define a imagem base. Exemplo:
+Define variáveis de ambiente.
+
+```Dockerfile
+ENV PORT=5000
+```
+
+* **EXPOSE**
+  
+Indica a porta que o container vai usar.
+
+```Dockerfile
+EXPOSE 5000
+```
+
+* **CMD**
+  
+Define o comando padrão que será executado quando o container iniciar.
+
+```Dockerfile
+CMD ["python3", "app.py"]
+```
+
+* **ENTRYPOINT**
+
+Similar ao CMD, mas fixa o comando principal, permitindo argumentos adicionais.
+
+```Dockerfile
+ENTRYPOINT ["python3", "app.py"]
+```   
+
+# Multi Stage
 
 1. Criar um Dockerfile
 
