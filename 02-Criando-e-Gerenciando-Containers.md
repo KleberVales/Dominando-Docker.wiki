@@ -145,20 +145,6 @@ Similar ao CMD, mas fixa o comando principal, permitindo argumentos adicionais.
 ENTRYPOINT ["python3", "app.py"]
 ```   
 
-# Multi Stage
-
-### Estágio de build
-
-### Estágio de execução
-
-### Test stage  
-
-### Lint/Analysis stage  
-
-### Dev stage  
-
-### Final/Production stage  
-
 ### 1. Criando imagens com docker build
 
 O comando docker build é usado para construir uma imagem personalizada a partir de um arquivo Dockerfile.
