@@ -1,6 +1,10 @@
 # Estrutura básica de um Dockerfile
 
-* **FROM**\ 
+* **FROM**
+```Dockerfile
+FROM ubuntu:22.04
+```
+ 
 Define a imagem base. Exemplo:
 
 1. Criar um Dockerfile
