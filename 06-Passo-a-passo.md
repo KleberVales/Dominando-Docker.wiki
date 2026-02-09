@@ -1,6 +1,9 @@
 # Estrutura básica de um Dockerfile
 
 * **FROM**
+
+Define a imagem base. Exemplo:
+
 ```Dockerfile
 FROM ubuntu:22.04
 ```
