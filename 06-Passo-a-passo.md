@@ -1,3 +1,8 @@
+# Estrutura básica de um Dockerfile
+
+* **FROM**\ 
+Define a imagem base. Exemplo:
+
 1. Criar um Dockerfile
 
 2. Criar o estágio de Build
