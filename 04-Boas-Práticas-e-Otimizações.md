@@ -99,51 +99,19 @@ Performance: imagens menores são mais rápidas para distribuir e iniciar.
 
 Manutenção: facilita separar responsabilidades (build vs runtime).
 
-### Exemplo prático com Spring Boot (Maven)
+### Tipos de multi-stage
 
-```Dockerfile
-# Etapa 1: Build da aplicação
-FROM maven:3.9.6-eclipse-temurin-17 AS build
-WORKDIR /app
+**Estágio de build**
 
-# Copiar arquivos de configuração primeiro para aproveitar cache
-COPY pom.xml .
-RUN mvn dependency:go-offline
+**Estágio de execução**
 
-# Copiar código e compilar
-COPY src ./src
-RUN mvn clean package -DskipTests
+**Test stage**  
 
-# Etapa 2: Imagem final para produção
-FROM eclipse-temurin:17-jre-alpine
-WORKDIR /app
+**Lint/Analysis stage**  
 
-# Copiar apenas o JAR gerado
-COPY --from=build /app/target/minha-app.jar app.jar
+**Dev stage**  
 
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
-```
-
-### Fluxo de trabalho
-
-Build: usa Maven + JDK completo para compilar e empacotar.
-
-Runtime: usa apenas JRE leve (Alpine), contendo o JAR final.
-
-Deploy: a imagem final é pequena e pronta para produção.
-
-### Boas práticas
-
-Usar imagens slim ou alpine para reduzir tamanho.
-
-Copiar dependências primeiro (pom.xml) para aproveitar cache de build.
-
-Evitar incluir arquivos desnecessários → usar .dockerignore.
-
-Versionar imagens com tags (1.0.0, prod) para consistência.
-
-Testar a imagem final antes de enviar para o registry.
+**Final/Production stage**  
 
 ### Comparação de tamanhos (aproximado)
 
