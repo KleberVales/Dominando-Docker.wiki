@@ -1,4 +1,22 @@
-# What is Docker and why use it?
+# 1. What is Docker and why use it?
+
+# 2. Containers vs. Virtual Machines
+
+# 3. Installing Docker on your system
+
+# 4. Key concepts: Images, Containers, Volumes, and Networks
+
+# 5. Basic Docker commands
+
+---
+
+||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||||
+
+---
+
+
+
+# 1. What is Docker and why use it?
 
 Imagine you need to send a cake to a friend. Instead of just sending the recipe and hoping the ingredients, oven temperature, and baking skills are exactly the same as yours, you deliver the entire, finished cake in a sealed box.
 
@@ -11,16 +29,16 @@ Technically, Docker is an open platform for developing, shipping, and running ap
 
 - Image: A read-only template, a "recipe," or "template" used to create containers. It defines what the container will hold.
 
-# Containers vs. Virtual Machines
+# 2. Containers vs. Virtual Machines
 
 - Virtual Machine (VM): Includes a complete guest operating system (Guest OS) that runs on top of a host operating system (Host OS) using a hypervisor. It is heavy (consumes GBs of disk and RAM) and slow to start.
 
 - Docker Container: Shares the host operating system kernel. It only packages the application and its dependencies. It's lightweight (consumes 1 MB of storage), fast (starts in seconds), and much more efficient.
 
 
-# Installing Docker on your system
+# 3. Installing Docker on your system
 
-# Key Concepts: Images, Containers, Volumes, and Networks
+# 4. Key Concepts: Images, Containers, Volumes, and Networks
 
 ## Images
 
@@ -74,7 +92,7 @@ Why use it? By default, containers are isolated. If you want a web application c
 
 - none: Disables all networking for the container.
 
-# Basic Docker Commands
+# 5. Basic Docker Commands
 
 🧰 Essential Docker Commands
 
