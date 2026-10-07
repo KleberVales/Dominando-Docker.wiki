@@ -1,3 +1,12 @@
+# Docker
+
+**Remove the existing container**
+
+```bash
+docker rm -f user-db
+```
+
+
 # Application with file docker-compose.yml
 
 **Start the services defined in the docker-compose.yml file.**
