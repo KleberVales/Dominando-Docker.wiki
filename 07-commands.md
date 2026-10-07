@@ -3,7 +3,7 @@
 **Remove the existing container**
 
 ```bash
-docker rm -f user-db
+docker rm -f container_name
 ```
 
 
