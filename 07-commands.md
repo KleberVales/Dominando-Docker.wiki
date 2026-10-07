@@ -6,6 +6,12 @@
 docker rm -f container_name
 ```
 
+**Check the status of active containers**
+
+```bash
+docker compose ps
+```
+
 
 # Application with file docker-compose.yml
 
