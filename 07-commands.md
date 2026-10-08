@@ -6,11 +6,7 @@
 docker rm -f container_name
 ```
 
-**Check the status of active containers**
 
-```bash
-docker compose ps
-```
 
 
 # Application with file docker-compose.yml
@@ -49,4 +45,10 @@ View the service logs:
 
 ```bash
 docker compose logs -f
+```
+
+**Check the status of active containers**
+
+```bash
+docker compose ps
 ```
